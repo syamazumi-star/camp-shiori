@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャンプのしおり — 岬町 2025.02.21-23</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --cream: #f5f0e8;
+  --paper: #ede8dc;
+  --sand: #d4c9b0;
+  --brown: #6b4f35;
+  --darkbrown: #3d2b1a;
+  --ember: #c4622d;
+  --ember2: #e8874a;
+  --forest: #3a5232;
+  --moss: #5a7a4a;
+  --sky: #4a7a9b;
+  --text: #2a1f14;
+  --text2: #7a6655;
+  --border: #c8bba8;
+  --white: #faf8f4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+}
+
+/* Paper texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Cover */
+.cover {
+  background: var(--darkbrown);
+  border-radius: 16px;
+  padding: 56px 48px 48px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.015) 40px,
+    rgba(255,255,255,0.015) 41px
+  );
+}
+
+.cover-badge {
+  display: inline-block;
+  background: var(--ember);
+  color: white;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.cover h1 em {
+  color: var(--ember2);
+  font-style: normal;
+}
+
+.cover-sub {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  color: var(--sand);
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sand);
+  opacity: 0.6;
+}
+
+.meta-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.cover-fire {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+/* Info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.info-card.full { grid-column: 1 / -1; }
+
+.info-card-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-card-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.info-rows { display: flex; flex-direction: column; gap: 6px; }
+
+.info-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.info-row .k {
+  font-weight: 500;
+  color: var(--text2);
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.info-row .v { color: var(--text); line-height: 1.6; }
+
+.highlight-row .v {
+  color: var(--ember);
+  font-weight: 500;
+}
+
+/* Day section */
+.day-section {
+  margin-bottom: 28px;
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.day-badge {
+  background: var(--darkbrown);
+  color: var(--cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 8px 0 0 8px;
+  white-space: nowrap;
+}
+
+.day-title {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 0 8px 8px 0;
+  flex: 1;
+}
+
+/* Timeline */
+.timeline {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.tl-item:last-child { border-bottom: none; }
+
+.tl-time {
+  padding: 16px 16px 16px 20px;
+  background: var(--paper);
+  border-right: 1px solid var(--border);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brown);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tl-time .ampm {
+  font-size: 9px;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
+.tl-body {
+  padding: 14px 20px;
+}
+
+.tl-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--darkbrown);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-title .icon { font-size: 15px; }
+
+.tl-desc {
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.tl-item.ember .tl-time {
+  background: rgba(196,98,45,0.08);
+  color: var(--ember);
+}
+
+.tl-item.forest .tl-time {
+  background: rgba(58,82,50,0.08);
+  color: var(--forest);
+}
+
+.tl-item.sky-t .tl-time {
+  background: rgba(74,122,155,0.08);
+  color: var(--sky);
+}
+
+/* Tips */
+.tips-section {
+  margin-top: 28px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.tip-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.tip-icon { font-size: 22px; margin-bottom: 8px; }
+
+.tip-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.tip-body {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Notice */
+.notice {
+  background: rgba(196,98,45,0.08);
+  border: 1px solid rgba(196,98,45,0.25);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.notice .ni { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.notice p {
+  font-size: 12.5px;
+  color: var(--ember);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 2px;
+  opacity: 0.5;
+}
+
+/* Section label */
+.section-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text2);
+  opacity: 0.5;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .cover { padding: 36px 28px 36px; }
+  .cover h1 { font-size: 36px; }
+  .cover-fire { display: none; }
+  .info-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  body { padding: 20px 16px 60px; }
+}
+
+@media print {
+  body { background: white; }
+  .cover { border-radius: 8px; }
+}
+
+/* ===== Checklist ===== */
+.checklist-section {
+  margin-top: 32px;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.checklist-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.checklist-card-head {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+.checklist-items {
+  padding: 12px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.check-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  background: var(--cream);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.check-row input[type="checkbox"]:checked {
+  background: var(--ember);
+  border-color: var(--ember);
+}
+
+.check-row input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.check-row.checked-item {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.check-row .tag-important {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  background: rgba(196,98,45,0.12);
+  color: var(--ember);
+  padding: 1px 7px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.add-item-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.add-item-input {
+  flex: 1;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+}
+
+.add-item-input:focus { border-color: var(--ember); }
+
+.add-item-btn {
+  background: var(--darkbrown);
+  color: var(--cream);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-item-btn:hover { background: var(--ember); }
+
+.progress-bar-wrap {
+  padding: 8px 18px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text2);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--ember);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ===== Meal Planner ===== */
+.meal-section {
+  margin-top: 32px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr 1fr;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.meal-head {
+  background: var(--darkbrown);
+  color: var(--cream);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.meal-head.day-col {
+  background: var(--paper);
+  color: var(--text2);
+  font-size: 9px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.meal-col-head {
+  background: var(--paper);
+  color: var(--brown);
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.meal-col-head:last-child { border-right: none; }
+
+.meal-row-label {
+  background: var(--paper);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 6px;
+}
+
+.meal-row-label .day-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--darkbrown);
+  line-height: 1;
+}
+
+.meal-row-label .day-name {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  color: var(--text2);
+  letter-spacing: 1px;
+}
+
+.meal-row-label:last-of-type,
+.meal-cell:last-child { border-bottom: none; }
+
+.meal-cell {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  min-height: 70px;
+  position: relative;
+}
+
+.meal-cell:last-child { border-right: none; }
+
+.meal-cell.disabled {
+  background: var(--paper);
+  opacity: 0.5;
+}
+
+.meal-cell.disabled::after {
+  content: '—';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text2);
+  font-size: 13px;
+}
+
+.meal-input {
+  width: 100%;
+  height: 100%;
+  min-height: 50px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.7;
+  resize: none;
+  padding: 0;
+  font-weight: 400;
+}
+
+.meal-input::placeholder { color: var(--border); font-size: 11px; }
+
+.meal-input:focus { background: rgba(196,98,45,0.04); border-radius: 4px; }
+
+.meal-note-row {
+  grid-column: 1 / -1;
+  background: rgba(74,122,155,0.06);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--sky);
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-fire">🔥</div>
+    <div class="cover-badge">CAMP SHIORI — 2025</div>
+    <h1>岬町<br><em>キャンプ</em></h1>
+    <p class="cover-sub">MISAKI-CHO, OSAKA · FEB 21–23</p>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <span class="meta-label">Period</span>
+        <span class="meta-value">2025.02.21 — 02.23</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Stay</span>
+        <span class="meta-value">2泊3日</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Place</span>
+        <span class="meta-value">ピアッツァ5</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Area</span>
+        <span class="meta-value">大阪府岬町</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Venue Info -->
+  <div class="section-label">施設情報</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">🏕 施設</div>
+      <div class="info-rows">
+        <div class="info-row"><span class="k">名称</span><span class="v">岬町健康ふれあいセンター ピアッツァ5</span></div>
+        <div class="info-row highlight-row"><span class="k">チェックイン</span><span class="v">13:00〜</span></div>
+        <div class="info-row highlight-row"><span class="k">チェックアウト</span><span class="v">〜11:00</span></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">🛁 お風呂</div>
+      <div class="info-rows">
+        <div class="info-row"><span class="k">営業時間</span><span class="v">13:00 〜 20:30</span></div>
+        <div class="info-row"><span class="k">注意</span><span class="v">最終入浴に間に合うよう帰着を</span></div>
+      </div>
+    </div>
+
+    <div class="info-card full">
+      <div class="info-card-label">📍 周辺スポット</div>
+      <div class="info-rows">
+        <div class="info-row"><span class="k">釣りスポット</span><span class="v">とっとぱーく小島（2日目に利用予定）</span></div>
+        <div class="info-row"><span class="k">道の駅</span><span class="v">みさき（ランチ・買い出しに2日目利用予定）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">Day 1<br><span style="font-size:10px;opacity:0.7;font-family:'Courier Prime',monospace">2/21 土</span></div>
+      <div class="day-title">🚗 移動・設営・焚き火の夜</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">〜13:00<div class="ampm">移動</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🚗</span>出発・移動</div>
+          <div class="tl-desc">余裕を持って出発。昼ごはんは軽食を持参して移動中または現地着後に。</div>
+        </div>
+      </div>
+      <div class="tl-item ember">
+        <div class="tl-time">13:00<div class="ampm">CI</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🏕</span>チェックイン</div>
+          <div class="tl-desc">ピアッツァ5に到着。受付を済ませて設営スタート。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:30〜<div class="ampm">設営</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">⛺</span>設営・軽食</div>
+          <div class="tl-desc">テント・タープを設営。持参した軽食でゆっくりランチ。</div>
+        </div>
+      </div>
+      <div class="tl-item forest">
+        <div class="tl-time">16:00〜<div class="ampm">のんびり</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">☕</span>フリータイム</div>
+          <div class="tl-desc">散策・焚き火準備・コーヒータイムなど思い思いに過ごす。</div>
+        </div>
+      </div>
+      <div class="tl-item ember">
+        <div class="tl-time">18:00〜<div class="ampm">夕食</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🔥</span>夕食・焚き火</div>
+          <div class="tl-desc">キャンプ飯でみんなでご飯。食後は焚き火を囲んでゆっくり夜を楽しむ。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">Day 2<br><span style="font-size:10px;opacity:0.7;font-family:'Courier Prime',monospace">2/22 日</span></div>
+      <div class="day-title">🎣 釣り・道の駅・夕暮れ焚き火</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">早朝〜<div class="ampm">朝</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🌅</span>朝食・のんびり</div>
+          <div class="tl-desc">朝ごはんをゆっくり楽しむ。コーヒーを沸かして贅沢な朝時間。</div>
+        </div>
+      </div>
+      <div class="tl-item ember">
+        <div class="tl-time">午前中<div class="ampm">釣り</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🎣</span>とっとぱーく小島へ</div>
+          <div class="tl-desc">車でとっとぱーく小島へ移動。海上釣り堀で釣りを楽しむ。初心者でも楽しみやすいスポット。</div>
+        </div>
+      </div>
+      <div class="tl-item sky-t">
+        <div class="tl-time">昼頃<div class="ampm">ランチ</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🌊</span>道の駅みさきへ</div>
+          <div class="tl-desc">釣りのあとは道の駅みさきでランチ＆買い出し。新鮮な海の幸が楽しめる。夕食・翌朝の食材もここで調達。</div>
+        </div>
+      </div>
+      <div class="tl-item forest">
+        <div class="tl-time">15:00〜<div class="ampm">帰着</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🏕</span>サイトに戻る</div>
+          <div class="tl-desc">キャンプサイトへ帰着。荷物を整理して休憩。お風呂の前にひと息。</div>
+        </div>
+      </div>
+      <div class="tl-item sky-t">
+        <div class="tl-time">〜20:30<div class="ampm">お風呂</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🛁</span>お風呂タイム</div>
+          <div class="tl-desc">釣りと外遊びでさっぱり！施設のお風呂で温まる（20:30 LASTなので余裕をもって）。</div>
+        </div>
+      </div>
+      <div class="tl-item ember">
+        <div class="tl-time">18:00〜<div class="ampm">夕食</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🔥</span>夕食・焚き火</div>
+          <div class="tl-desc">道の駅で買ってきた食材でキャンプ飯。2日目の夜も焚き火でゆっくり過ごす。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">Day 3<br><span style="font-size:10px;opacity:0.7;font-family:'Courier Prime',monospace">2/23 月</span></div>
+      <div class="day-title">☀️ 朝食・撤収・帰路</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">早朝〜<div class="ampm">朝</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">☕</span>最後の朝食</div>
+          <div class="tl-desc">キャンプ最後の朝ごはん。ゆっくりコーヒーを飲みながら余韻を楽しんで。</div>
+        </div>
+      </div>
+      <div class="tl-item ember">
+        <div class="tl-time">9:00〜<div class="ampm">撤収</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">📦</span>撤収スタート</div>
+          <div class="tl-desc">チェックアウト11:00に余裕を持って撤収開始。テント・タープを乾かしながら片付ける。</div>
+        </div>
+      </div>
+      <div class="tl-item forest">
+        <div class="tl-time">11:00<div class="ampm">CO</div></div>
+        <div class="tl-body">
+          <div class="tl-title"><span class="icon">🚗</span>チェックアウト・帰路</div>
+          <div class="tl-desc">11:00までにチェックアウト。お疲れ様でした！また来よう。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="tips-section">
+    <div class="section-label">持ち物・TIPS</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🎣</div>
+        <div class="tip-title">釣り準備</div>
+        <div class="tip-body">とっとぱーく小島は竿・仕掛けのレンタルあり。エサは現地調達可。2月は底の方に魚が集まりやすい。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡</div>
+        <div class="tip-title">2月の防寒</div>
+        <div class="tip-body">岬町は大阪湾沿いで風が冷たい。ダウン・防風ジャケット必須。夜は特に冷え込むので寝袋は冬用を。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛁</div>
+        <div class="tip-title">お風呂注意</div>
+        <div class="tip-body">営業時間は13:00〜20:30。2日目は釣り・買い出しから帰着後すぐに入浴するのがベター。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🍱</div>
+        <div class="tip-title">食料計画</div>
+        <div class="tip-body">1日目昼は軽食持参。2日目昼は道の駅みさきでランチ。夕食・朝食の食材も道の駅で買い出し可能。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔥</div>
+        <div class="tip-title">焚き火グッズ</div>
+        <div class="tip-body">薪の購入は現地または近くのホームセンターで。着火剤・グローブ・焚き火シートを忘れずに。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌊</div>
+        <div class="tip-title">道の駅みさき</div>
+        <div class="tip-body">新鮮な海産物・タコが有名。日曜の昼は混みやすいので早めの来店がオススメ。買い出しのリストを作ってから行こう。</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <span class="ni">🔔</span>
+      <p>2日目：釣り→道の駅の帰着が遅くなるとお風呂（〜20:30）が厳しくなります。道の駅の買い出しは15:00前後を目安にして、余裕を持ってサイトに戻りましょう。</p>
+    </div>
+  </div>
+
+  <!-- ===== 持ち物チェックリスト ===== -->
+  <div class="checklist-section">
+    <div class="section-label">持ち物チェックリスト</div>
+    <div class="checklist-grid">
+
+      <!-- お風呂・衛生用品 -->
+      <div class="checklist-card">
+        <div class="checklist-card-head">🛁 お風呂・衛生</div>
+        <div class="checklist-items" id="cl-bath">
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> シャンプー <span class="tag-important">必須</span></label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> リンス（コンディショナー） <span class="tag-important">必須</span></label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> ボディソープ</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> タオル（バスタオル）</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> フェイスタオル</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 歯ブラシ・歯磨き粉</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 洗顔料</label>
+        </div>
+        <div class="add-item-row">
+          <input class="add-item-input" placeholder="追加する..." id="add-bath-input" onkeydown="addItem(event,'cl-bath','add-bath-input')">
+          <button class="add-item-btn" onclick="addItemBtn('cl-bath','add-bath-input')">+</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>PACKING</span><span id="prog-bath-txt">0 / 7</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="prog-bath" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 寝具・テント -->
+      <div class="checklist-card">
+        <div class="checklist-card-head">⛺ 寝具・設営</div>
+        <div class="checklist-items" id="cl-sleep">
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 銀マット（就寝用） <span class="tag-important">必須</span></label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 寝袋（冬用）</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> テント一式</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> タープ・ポール</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> ランタン・灯り</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 枕</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> ブランケット</label>
+        </div>
+        <div class="add-item-row">
+          <input class="add-item-input" placeholder="追加する..." id="add-sleep-input" onkeydown="addItem(event,'cl-sleep','add-sleep-input')">
+          <button class="add-item-btn" onclick="addItemBtn('cl-sleep','add-sleep-input')">+</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>PACKING</span><span id="prog-sleep-txt">0 / 7</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="prog-sleep" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 焚き火・燃料 -->
+      <div class="checklist-card">
+        <div class="checklist-card-head">🔥 焚き火・燃料</div>
+        <div class="checklist-items" id="cl-fire">
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 薪 <span class="tag-important">必須</span></label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 着火剤</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> ライター・マッチ</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 焚き火台</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 焚き火シート（難燃）</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 耐熱グローブ</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 火ばさみ・薪割りナイフ</label>
+        </div>
+        <div class="add-item-row">
+          <input class="add-item-input" placeholder="追加する..." id="add-fire-input" onkeydown="addItem(event,'cl-fire','add-fire-input')">
+          <button class="add-item-btn" onclick="addItemBtn('cl-fire','add-fire-input')">+</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>PACKING</span><span id="prog-fire-txt">0 / 7</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="prog-fire" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 釣り・その他 -->
+      <div class="checklist-card">
+        <div class="checklist-card-head">🎣 釣り・その他</div>
+        <div class="checklist-items" id="cl-other">
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 釣り竿（or現地レンタル確認）</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 防寒着・ダウン</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 防風ジャケット</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 軽食（1日目昼用）</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> 救急セット</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> ごみ袋</label>
+          <label class="check-row"><input type="checkbox" onchange="updateCheck(this)"> モバイルバッテリー</label>
+        </div>
+        <div class="add-item-row">
+          <input class="add-item-input" placeholder="追加する..." id="add-other-input" onkeydown="addItem(event,'cl-other','add-other-input')">
+          <button class="add-item-btn" onclick="addItemBtn('cl-other','add-other-input')">+</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>PACKING</span><span id="prog-other-txt">0 / 7</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="prog-other" style="width:0%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 食事計画 ===== -->
+  <div class="meal-section">
+    <div class="section-label" style="margin-top:32px">食事計画</div>
+    <div class="meal-grid">
+      <!-- ヘッダー行 -->
+      <div class="meal-head day-col"></div>
+      <div class="meal-col-head">🌅 朝ごはん</div>
+      <div class="meal-col-head">☀️ 昼ごはん</div>
+      <div class="meal-col-head">🌙 夕ごはん</div>
+
+      <!-- Day 1 -->
+      <div class="meal-row-label" style="border-bottom:1px solid var(--border)">
+        <span class="day-num">1</span>
+        <span class="day-name">2/21土</span>
+      </div>
+      <div class="meal-cell disabled"></div>
+      <div class="meal-cell">
+        <textarea class="meal-input" placeholder="軽食持参&#10;（例：おにぎり、パン）"></textarea>
+      </div>
+      <div class="meal-cell">
+        <textarea class="meal-input" placeholder="例：キャンプ飯&#10;ダッチオーブンカレー"></textarea>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="meal-row-label" style="border-bottom:1px solid var(--border)">
+        <span class="day-num">2</span>
+        <span class="day-name">2/22日</span>
+      </div>
+      <div class="meal-cell">
+        <textarea class="meal-input" placeholder="例：ホットサンド&#10;コーヒー"></textarea>
+      </div>
+      <div class="meal-cell">
+        <textarea class="meal-input" placeholder="道の駅みさき&#10;でランチ🌊"></textarea>
+      </div>
+      <div class="meal-cell">
+        <textarea class="meal-input" placeholder="例：BBQ&#10;道の駅の食材で"></textarea>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="meal-row-label">
+        <span class="day-num">3</span>
+        <span class="day-name">2/23月</span>
+      </div>
+      <div class="meal-cell">
+        <textarea class="meal-input" placeholder="例：残り食材で&#10;朝ごはん"></textarea>
+      </div>
+      <div class="meal-cell disabled"></div>
+      <div class="meal-cell disabled"></div>
+
+      <!-- Note -->
+      <div class="meal-note-row">
+        🛒 <span>食材買い出し：<strong>2日目昼 — 道の駅みさき</strong>で夕食・3日目朝食分もまとめて調達予定</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>MISAKI-CHO CAMPING · 2025.02.21—23 · PIAZZA 5 · HAVE A GOOD CAMP 🔥</p>
+  </div>
+
+</div>
+<script>
+// チェックリスト：チェック状態の更新
+function updateCheck(checkbox) {
+  const row = checkbox.closest('.check-row');
+  row.classList.toggle('checked-item', checkbox.checked);
+  // 対応するカードのプログレス更新
+  const card = checkbox.closest('.checklist-card');
+  updateProgress(card);
+}
+
+function updateProgress(card) {
+  const items = card.querySelectorAll('.check-row input[type="checkbox"]');
+  const checked = card.querySelectorAll('.check-row input[type="checkbox"]:checked');
+  const total = items.length;
+  const done = checked.length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+
+  // カードのprogs
+  const fills = card.querySelectorAll('.progress-fill');
+  const txts = card.querySelectorAll('.progress-label span:last-child');
+  fills.forEach(f => f.style.width = pct + '%');
+  txts.forEach(t => t.textContent = done + ' / ' + total);
+}
+
+// アイテム追加
+function addItem(event, listId, inputId) {
+  if (event.key === 'Enter') addItemBtn(listId, inputId);
+}
+
+function addItemBtn(listId, inputId) {
+  const input = document.getElementById(inputId);
+  const val = input.value.trim();
+  if (!val) return;
+  const list = document.getElementById(listId);
+  const label = document.createElement('label');
+  label.className = 'check-row';
+  label.innerHTML = `<input type="checkbox" onchange="updateCheck(this)"> ${val}`;
+  list.appendChild(label);
+  input.value = '';
+  // 追加後すぐプログレス更新
+  const card = list.closest('.checklist-card');
+  updateProgress(card);
+}
+</script>
+</body>
+</html>
